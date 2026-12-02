@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Profile Manager - Pavan Kumar Reddy C</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Clean Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-logo" aria-hidden="true">SP</span>
+        <span class="brand-title">Student Profile Manager</span>
+      </div>
+      <span class="header-badge">Academic Portal</span>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container main-content">
+    <!-- Student Profile Card -->
+    <section class="card profile-card" aria-label="Student Profile Card">
+      <div class="profile-top">
+        <div class="avatar" id="avatarInitials" aria-hidden="true">PK</div>
+        <div class="profile-heading">
+          <p class="eyebrow">Student Profile</p>
+          <h1 id="displayName">Pavan Kumar Reddy C</h1>
+          <p class="srn-line">
+            SRN: <strong id="displaySrn">PES1UG25CS042</strong>
+          </p>
+        </div>
+        <button type="button" class="btn btn-primary" id="toggleEditBtn">
+          Edit Profile
+        </button>
+      </div>
+
+      <div class="profile-details">
+        <div class="detail-box">
+          <span class="detail-label">Student Name</span>
+          <p class="detail-value" id="cardName">Pavan Kumar Reddy C</p>
+        </div>
+
+        <div class="detail-box">
+          <span class="detail-label">SRN</span>
+          <p class="detail-value" id="cardSrn">PES1UG25CS042</p>
+        </div>
+
+        <div class="detail-box">
+          <span class="detail-label">Department</span>
+          <p class="detail-value" id="cardDepartment">Computer Science Engineering</p>
+        </div>
+
+        <div class="detail-box">
+          <span class="detail-label">Semester</span>
+          <p class="detail-value" id="cardSemester">2nd Semester</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills Card -->
+    <section class="card skills-card" aria-label="Technical Skills">
+      <div class="section-header">
+        <h2>Technical Skills</h2>
+        <p class="section-subtitle">Programming languages, web technologies, and tools</p>
+      </div>
+
+      <ul class="skills-list" id="skillsList">
+        <li class="skill-tag">
+          <span>C Programming</span>
+          <button type="button" class="remove-skill" aria-label="Remove C Programming">&times;</button>
+        </li>
+        <li class="skill-tag">
+          <span>Python</span>
+          <button type="button" class="remove-skill" aria-label="Remove Python">&times;</button>
+        </li>
+        <li class="skill-tag">
+          <span>HTML5 &amp; CSS3</span>
+          <button type="button" class="remove-skill" aria-label="Remove HTML5 & CSS3">&times;</button>
+        </li>
+        <li class="skill-tag">
+          <span>JavaScript</span>
+          <button type="button" class="remove-skill" aria-label="Remove JavaScript">&times;</button>
+        </li>
+        <li class="skill-tag">
+          <span>Problem Solving</span>
+          <button type="button" class="remove-skill" aria-label="Remove Problem Solving">&times;</button>
+        </li>
+        <li class="skill-tag">
+          <span>Git &amp; GitHub</span>
+          <button type="button" class="remove-skill" aria-label="Remove Git & GitHub">&times;</button>
+        </li>
+      </ul>
+
+      <form class="add-skill-form" id="addSkillForm">
+        <label for="newSkillInput" class="sr-only">Add a new technical skill</label>
+        <input
+          type="text"
+          id="newSkillInput"
+          placeholder="Add a technical skill (e.g., SQL, Java, React)"
+          maxlength="30"
+          required
+        />
+        <button type="submit" class="btn btn-outline">Add Skill</button>
+      </form>
+    </section>
+
+    <!-- Edit Profile Card (Hidden by default) -->
+    <section class="card edit-card hidden" id="editSection" aria-label="Edit Student Profile">
+      <h2>Edit Student Profile</h2>
+      <form class="edit-form" id="editProfileForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="inputName">Student Name</label>
+            <input type="text" id="inputName" value="Pavan Kumar Reddy C" required />
+          </div>
+
+          <div class="form-group">
+            <label for="inputSrn">SRN</label>
+            <input type="text" id="inputSrn" value="PES1UG25CS042" required />
+          </div>
+
+          <div class="form-group">
+            <label for="inputDepartment">Department</label>
+            <input
+              type="text"
+              id="inputDepartment"
+              value="Computer Science Engineering"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="inputSemester">Semester</label>
+            <select id="inputSemester" required>
+              <option value="1st Semester">1st Semester</option>
+              <option value="2nd Semester" selected>2nd Semester</option>
+              <option value="3rd Semester">3rd Semester</option>
+              <option value="4th Semester">4th Semester</option>
+              <option value="5th Semester">5th Semester</option>
+              <option value="6th Semester">6th Semester</option>
+              <option value="7th Semester">7th Semester</option>
+              <option value="8th Semester">8th Semester</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+          <button type="button" class="btn btn-secondary" id="cancelEditBtn">Cancel</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Clean Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Student Profile Manager &middot; Computer Science Engineering</p>
+    </div>
+  </footer>
+
+  <!-- Beginner-friendly script for editing details and managing skills -->
+  <script>
+    const toggleEditBtn = document.getElementById("toggleEditBtn");
+    const cancelEditBtn = document.getElementById("cancelEditBtn");
+    const editSection = document.getElementById("editSection");
+    const editProfileForm = document.getElementById("editProfileForm");
+
+    const addSkillForm = document.getElementById("addSkillForm");
+    const newSkillInput = document.getElementById("newSkillInput");
+    const skillsList = document.getElementById("skillsList");
+
+    function getInitials(name) {
+      const words = name.trim().split(/\s+/);
+      if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+      return (words[0][0] + words[1][0]).toUpperCase();
+    }
+
+    toggleEditBtn.addEventListener("click", () => {
+      editSection.classList.toggle("hidden");
+    });
+
+    cancelEditBtn.addEventListener("click", () => {
+      editSection.classList.add("hidden");
+    });
+
+    editProfileForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const name = document.getElementById("inputName").value.trim();
+      const srn = document.getElementById("inputSrn").value.trim();
+      const department = document.getElementById("inputDepartment").value.trim();
+      const semester = document.getElementById("inputSemester").value;
+
+      document.getElementById("displayName").textContent = name;
+      document.getElementById("displaySrn").textContent = srn;
+      document.getElementById("avatarInitials").textContent = getInitials(name);
+
+      document.getElementById("cardName").textContent = name;
+      document.getElementById("cardSrn").textContent = srn;
+      document.getElementById("cardDepartment").textContent = department;
+      document.getElementById("cardSemester").textContent = semester;
+
+      editSection.classList.add("hidden");
+    });
+
+    addSkillForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const skillName = newSkillInput.value.trim();
+      if (!skillName) return;
+
+      const li = document.createElement("li");
+      li.className = "skill-tag";
+
+      const span = document.createElement("span");
+      span.textContent = skillName;
+
+      const removeBtn = document.createElement("button");
+      removeBtn.type = "button";
+      removeBtn.className = "remove-skill";
+      removeBtn.setAttribute("aria-label", "Remove " + skillName);
+      removeBtn.innerHTML = "&times;";
+
+      li.appendChild(span);
+      li.appendChild(removeBtn);
+      skillsList.appendChild(li);
+
+      newSkillInput.value = "";
+    });
+
+    skillsList.addEventListener("click", (event) => {
+      if (event.target.classList.contains("remove-skill")) {
+        event.target.parentElement.remove();
+      }
+    });
+  </script>
+</body>
+</html>
